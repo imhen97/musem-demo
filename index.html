@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뮤즈엠 화면 시안</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  /* 레이아웃: 위에 프로그램 4개 탭, 아래에 실제 프로그램처럼 생긴 창 하나. 밝은 단일 테마. */
+  --ink: #17132B;
+  --ink-soft: #4D4861;
+  --ink-mute: #6B6580;
+  --paper: #FAF8F5;
+  --card: #FFFEFC;
+  --sand: #F1ECE6;
+  --line: #E2DCD3;
+  --accent: #C2255C;
+  --accent-soft: #FBE3EA;
+  --accent-ink: #A01848;
+  --good-bg: #E0EEE6; --good: #1F6B45;
+  --warn-bg: #FBEBD3; --warn: #7A4A00;
+  --info-bg: #E9E5F2; --info: #4D4861;
+  --font: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.top h1 { font-size: 22px; font-weight: 700; }
+.sample { font-size: 13px; color: var(--warn); background: var(--warn-bg); padding: 3px 10px; border-radius: 99px; }
+
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.product { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.product:hover { border-color: var(--ink-mute); }
+.product[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.product .pn { font-weight: 700; font-size: 16px; }
+.product .pd { font-size: 13px; color: var(--ink-mute); }
+.product[aria-selected="true"] .pd { color: #D9D4E6; }
+.product .step { font-size: 12px; font-weight: 700; color: var(--accent); }
+.product[aria-selected="true"] .step { color: #FF9DBB; }
+
+.purpose { background: var(--accent-soft); color: #7A1238; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+
+.app { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; }
+.appbar { background: var(--ink); color: var(--paper); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 12px; }
+.appbar .brand { font-weight: 700; margin-right: 10px; padding: 6px 4px; }
+.tab { background: transparent; border: 0; color: #B9B3CC; padding: 8px 12px; border-radius: 8px; min-height: 40px; }
+.tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.tab[aria-selected="true"] { color: #FF9DBB; font-weight: 700; background: rgba(255,255,255,.1); }
+.appbar .stamp { margin-left: auto; font-size: 13px; color: #B9B3CC; padding: 6px 4px; }
+.body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.row > * { flex: 1 1 220px; min-width: 0; }
+.tile { background: var(--sand); border-radius: 12px; padding: 12px 14px; }
+.tile .k { font-size: 13px; color: var(--ink-soft); }
+.tile .v { font-size: 26px; font-weight: 700; line-height: 1.25; }
+.tile .d { font-size: 13px; color: var(--ink-mute); }
+.panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { font-size: 15px; font-weight: 700; }
+.hint { font-size: 13px; color: var(--ink-mute); }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+.seg { display: inline-flex; background: var(--sand); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; min-height: 36px; color: var(--ink-soft); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgba(23,19,43,.15); }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
+.pill.neg { background: var(--accent-soft); color: var(--accent-ink); }
+.pill.pos { background: var(--good-bg); color: var(--good); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.info { background: var(--info-bg); color: var(--info); }
+
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; border-bottom: 1px solid var(--line); }
+.bars .bar { flex: 1; background: var(--ink); border-radius: 6px 6px 0 0; position: relative; min-height: 4px; }
+.bars .bar.hi { background: var(--accent); }
+.bars .bar span { position: absolute; top: -20px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--ink-soft); }
+.barlabels { display: flex; gap: 10px; }
+.barlabels span { flex: 1; text-align: center; font-size: 13px; color: var(--ink-soft); }
+svg.spark { width: 100%; height: 110px; display: block; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+.issue { border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.issue > button { width: 100%; text-align: left; background: transparent; border: 0; padding: 10px 12px; display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.issue > button .t { flex: 1; }
+.issue > button .chev { color: var(--ink-mute); font-size: 13px; }
+.issue .detail { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+.quote { background: var(--sand); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+
+.btn { border: 1px solid var(--ink); background: var(--card); border-radius: 10px; padding: 8px 14px; min-height: 40px; font-weight: 500; }
+.btn:hover { background: var(--sand); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #FFF8FA; font-weight: 700; }
+.btn.primary:hover { background: var(--accent-ink); }
+.btn.small { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--sand); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+
+.hbar { display: grid; grid-template-columns: 84px 1fr 48px; align-items: center; gap: 8px; font-size: 14px; }
+.hbar .track { background: var(--sand); border-radius: 99px; height: 12px; overflow: hidden; display: flex; }
+.hbar .fill { background: var(--ink); height: 100%; }
+.hbar .fill.pos { background: var(--good); }
+.hbar .fill.neg { background: var(--accent); }
+.hbar .val { text-align: right; color: var(--ink-soft); }
+
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal .dow { font-size: 12px; color: var(--ink-mute); text-align: center; padding: 2px 0; }
+.cal .day { background: var(--sand); border-radius: 8px; min-height: 64px; padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.cal .day.blank { background: transparent; }
+.cal .dn { font-size: 12px; color: var(--ink-soft); }
+.cal .ev { border: 0; border-radius: 5px; height: 14px; padding: 0; width: 100%; }
+.ev.c0 { background: var(--accent); } .ev.c1 { background: var(--ink); } .ev.c2 { background: #C98A1B; } .ev.c3 { background: var(--good); } .ev.c4 { background: #6A5ACD; }
+.ev[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.legend { display: flex; flex-direction: column; gap: 6px; }
+.legend button { display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; text-align: left; min-height: 40px; }
+.legend button[aria-pressed="true"] { border-color: var(--ink); background: var(--sand); }
+.dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.kv { display: grid; grid-template-columns: 84px 1fr; gap: 4px 10px; font-size: 14px; }
+.kv dt { color: var(--ink-mute); } .kv dd { margin: 0; }
+
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.stepbtn { flex: 1 1 90px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 6px; text-align: center; min-height: 56px; }
+.stepbtn .sn { display: block; font-weight: 700; }
+.stepbtn .ss { display: block; font-size: 12px; color: var(--ink-mute); }
+.stepbtn.done { background: var(--good-bg); border-color: var(--good-bg); }
+.stepbtn.done .ss { color: var(--good); }
+.stepbtn.now { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.stepbtn.now .ss { color: #FF9DBB; }
+.stepbtn[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+.tablebox { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-size: 13px; color: var(--ink-mute); font-weight: 500; }
+td.r, th.r { text-align: right; }
+tr.sel td { background: var(--sand); }
+tr.click { cursor: pointer; }
+tr.total td { font-weight: 700; border-bottom: 0; }
+td input { width: 100%; min-width: 70px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: #fff; text-align: right; }
+td input.txt { text-align: left; min-width: 120px; }
+
+.post { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.post .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-mute); }
+.post .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 13px; color: var(--ink-soft); }
+.field input, .field select { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; min-height: 40px; width: 100%; }
+.two { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 16px; }
+.two.calgrid { grid-template-columns: 1fr minmax(240px, 320px); }
+.two > *, .wrap > *, .body > *, .panel > * { min-width: 0; }
+.app, .panel { max-width: 100%; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.thumb { border: 1px solid var(--line); background: var(--sand); border-radius: 8px; aspect-ratio: 16 / 9; padding: 8px; text-align: left; font-size: 12px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.thumb[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.thumb b { font-size: 13px; }
+.stage { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 22px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.stage .ey { color: #FF9DBB; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.stage h4 { margin: 0; font-size: 22px; line-height: 1.3; }
+.stage ul { margin: 0; padding-left: 18px; color: #D9D4E6; font-size: 14px; }
+.stage [contenteditable]:hover, .stage [contenteditable]:focus { background: rgba(255,255,255,.1); border-radius: 4px; }
+.empty { border: 1px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center; color: var(--ink-mute); }
+
+.range { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.range input[type="range"] { width: 100%; accent-color: var(--accent); grid-column: 1 / -1; min-height: 28px; }
+.result { border-radius: 12px; padding: 12px 14px; }
+.result.ok { background: var(--good-bg); color: var(--good); }
+.result.no { background: var(--accent-soft); color: var(--accent-ink); }
+.result b { font-size: 18px; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow .fl { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-right: 4px; }
+.flow button { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 14px; min-height: 36px; font-size: 13px; }
+.flow button:hover { border-color: var(--accent); color: var(--accent-ink); }
+.brief { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.brief h3 { font-size: 15px; color: #FF9DBB; }
+.brief ul { margin: 0; padding-left: 18px; }
+.brief .btn { background: transparent; color: var(--paper); border-color: #6B6580; }
+.brief .btn:hover { background: rgba(255,255,255,.1); }
+.hbar.wide { grid-template-columns: 84px 1fr 110px; }
+.stack { display: flex; flex-direction: column; gap: 3px; }
+.fill.before { background: var(--ink-mute); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #D9D4E6; margin-top: auto; }
+.mini .mr { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; align-items: center; }
+.mini .mt { background: rgba(255,255,255,.15); height: 8px; border-radius: 9px; overflow: hidden; }
+.mini .mf { background: #FF9DBB; height: 100%; }
+.minibars { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: auto; }
+.minibars i { flex: 1; background: #FF9DBB; border-radius: 2px 2px 0 0; }
+.toast { position: sticky; bottom: 12px; align-self: center; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 100%; }
+.toast[hidden] { display: none; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.switch input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+@media (max-width: 760px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .two, .two.calgrid, .split { grid-template-columns: 1fr; }
+  .appbar .stamp { margin-left: 0; width: 100%; }
+  .cal .day { min-height: 52px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bars .bar, .hbar .fill { transition: height .25s ease, width .25s ease; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>뮤즈엠 AI 업무 자동화 화면 시안</h1>
+    <span class="sample">눌러 볼 수 있는 시안입니다. 이름과 수치는 모두 샘플입니다.</span>
+  </div>
+  <div class="products" role="tablist" aria-label="프로그램 선택" id="products"></div>
+  <div class="flow" aria-label="사용 흐름 따라가기">
+    <span class="fl">하루 업무 따라가기</span>
+    <button data-act="go" data-p="dashboard" data-t="market">1. 아침 브리핑 확인</button>
+    <button data-act="go" data-p="dashboard" data-t="compare">2. 팝업 전후 반응 비교</button>
+    <button data-act="go" data-p="followup" data-t="a">3. 미승인 게시물 처리</button>
+    <button data-act="go" data-p="report" data-t="new">4. 보고서 초안 만들기</button>
+    <button data-act="go" data-p="calculator" data-t="supply">5. 공급가 계산과 오더 시트</button>
+  </div>
+  <p class="purpose" id="purpose"></p>
+  <div class="app">
+    <div class="appbar" id="appbar"></div>
+    <div class="body" id="view"></div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PRODUCTS = [
+    { id: 'dashboard', step: '기획 단계', name: '팬 반응 대시보드', desc: '시장·아티스트 동향', brand: 'MUSEM Insight',
+      purpose: '매일 아침 갱신되는 시장·아티스트·IP 동향을 한 화면에서 봅니다. 이슈를 누르면 상세가 열리고, 바로 보고서로 넘길 수 있습니다.',
+      tabs: [['market', '시장 동향'], ['artist', '아티스트'], ['compare', '비교'], ['calendar', '팝업 캘린더'], ['keywords', '키워드 관리'], ['alerts', '알림 설정']] },
+    { id: 'followup', step: '출시 후', name: '프로젝트 팔로우업', desc: '진행 상황·현지 반응', brand: 'MUSEM Follow-up',
+      purpose: '진행 중인 프로젝트가 어디까지 왔는지, 나라별 반응이 어떤지, 승인 없이 올라간 게시물이 있는지 프로젝트 단위로 추적합니다.',
+      tabs: [['a', '지수 × 헬로키티'], ['b', '세븐틴 × 스머프']] },
+    { id: 'report', step: '수시', name: 'PPT 보고서 제작기', desc: '초안 작성·수정·출력', brand: 'MUSEM Report',
+      purpose: '종류와 키워드, 기간을 고르고 초안 만들기를 누르면 슬라이드가 나옵니다. 제목과 내용은 화면에서 바로 고칠 수 있습니다.',
+      tabs: [['new', '새 보고서']] },
+    { id: 'calculator', step: '수시', name: '공급가·수익 계산기', desc: '공급가·손익·오더 시트', brand: 'MUSEM 공급가 계산기',
+      purpose: '소비자가와 공급률을 바꾸면 해외 공급가와 이익이 바로 다시 계산됩니다. 같은 숫자로 손익 시뮬레이션과 오더 시트까지 이어집니다.',
+      tabs: [['supply', '공급가 계산'], ['sim', '손익 시뮬레이터'], ['order', '오더 시트']] }
+  ];
+
+  var S = {
+    product: 'dashboard', tab: { dashboard: 'market', followup: 'a', report: 'new', calculator: 'supply' },
+    period: 7, openIssue: 0, artist: 0, event: 0, officialOnly: false,
+    stage: null, country: null, feedFilter: 'all', postState: {},
+    cmp: 'before', showOrig: {},
+    kw: [
+      { name: '지수', inc: '지수, JISOO, ジス', exc: '주가 지수, 물가 지수, 코스피 지수' },
+      { name: '세븐틴', inc: '세븐틴, SEVENTEEN, SVT, 캐럿', exc: '세븐틴 매거진' },
+      { name: '헬로키티', inc: '헬로키티, Hello Kitty, ハローキティ, 산리오', exc: '' },
+      { name: '지수 × 헬로키티 팝업', inc: '지수 헬로키티, JISOO Hello Kitty, 지수 팝업', exc: '' }
+    ],
+    rep: { type: '아티스트 분석', keyword: '지수', period: '최근 30일', format: 'PPT', slides: null, sel: 0 },
+    rows: [
+      { name: '아크릴 키링', price: 12000, rate: 55, cost: 4200, qty: 500 },
+      { name: '봉제 인형', price: 35000, rate: 45, cost: 11000, qty: 300 },
+      { name: '티셔츠', price: 42000, rate: 50, cost: 15000, qty: 200 }
+    ],
+    fixed: 3000000, target: 5, scale: 100, buyer: '해외 파트너사 (예시)'
+  };
+
+  /* ---------- 대시보드 데이터 ---------- */
+  var CH = ['X', '인스타그램', '유튜브', '레딧', '뉴스'];
+  var MARKET = {
+    7: { ch: [4200, 3100, 2200, 1700, 1280], pos: 71, alerts: 3, trend: [1420, 1510, 1630, 1580, 1890, 2210, 2240] },
+    30: { ch: [16800, 13900, 9700, 6100, 5400], pos: 68, alerts: 9, trend: [1200, 1260, 1180, 1340, 1420, 1390, 1510, 1480, 1600, 1720, 1650, 1580, 1690, 1810, 1760, 1700, 1840, 1930, 1880, 1790, 1860, 1950, 2040, 1990, 1420, 1510, 1630, 1580, 1890, 2240] }
+  };
+  var ISSUES = [
+    { tag: '부정 급증', cls: 'neg', title: '지수 × 헬로키티 예약 관련 불만 증가', body: '예약 페이지 접속 지연에 대한 글이 어제보다 2.4배 늘었습니다. 특전에 대한 반응은 여전히 긍정적입니다.', quotes: ['“특전은 마음에 드는데 예약이 너무 어렵다” · X', '“예약 페이지가 30분째 안 열림” · 인스타그램 댓글'], kw: '지수 헬로키티 예약' },
+    { tag: '신규 팝업', cls: 'info', title: '도쿄 캐릭터 콜라보 팝업 공지', body: '경쟁 IP의 콜라보 팝업이 공식 계정에서 발표됐습니다. 기간이 지수 × 헬로키티 도쿄 팝업과 일주일 겹칩니다.', quotes: ['공식 계정 공지 · X', '현지 매체 기사 2건 · 뉴스'], kw: '도쿄 콜라보 팝업' },
+    { tag: '급상승', cls: 'pos', title: '세븐틴 × 스머프 해외 언급량 상승', body: '국내보다 태국과 대만에서 먼저 언급이 늘고 있습니다. 최근 7일 해외 언급량이 직전 7일의 1.8배입니다.', quotes: ['태국 팬 계정 숏폼 다수 · 인스타그램', '대만 커뮤니티 인기 글 · 공개 게시판'], kw: '세븐틴 스머프' }
+  ];
+  var ARTISTS = [
+    { name: '지수', score: 86, geo: [92, 74, 61, 55, 48], topics: [['가격', 58, 42], ['특전', 88, 12], ['예약', 31, 69], ['품절', 44, 56]], words: ['헬로키티', '키링', '예약', '특전 카드', '재입고'], asks: ['“인형 큰 사이즈도 나왔으면”', '“온라인 판매도 열어 주세요”'] },
+    { name: '세븐틴', score: 73, geo: [64, 58, 49, 81, 77], topics: [['가격', 66, 34], ['특전', 79, 21], ['예약', 62, 38], ['품절', 51, 49]], words: ['스머프', '콜라보', '방콕', '챌린지', '포토카드'], asks: ['“방콕에서도 팝업 해 주세요”', '“포토카드 랜덤 말고 선택으로”'] },
+    { name: '블랙핑크', score: 91, geo: [71, 83, 38, 29, 66], topics: [['가격', 49, 51], ['특전', 72, 28], ['예약', 70, 30], ['품절', 80, 20]], words: ['투어', '타이베이', '굿즈', '응원봉', '티셔츠'], asks: ['“투어 한정 굿즈 사전 공개 원함”', '“티셔츠 사이즈 다양하게”'] }
+  ];
+  var GEO = ['한국', '일본', '미국', '태국', '대만'];
+  var EVENTS = [
+    { from: 5, to: 20, title: '지수 × 헬로키티 팝업', city: '도쿄, 일본', place: '시부야 상업시설 (예시)', book: '사전 예약제', goods: '키링, 인형, 의류', official: true, kind: '팝업' },
+    { from: 11, to: 27, title: '세븐틴 × 스머프 팝업', city: '방콕, 태국', place: '시내 쇼핑몰 (예시)', book: '현장 대기', goods: '문구, 인형', official: true, kind: '팝업' },
+    { from: 14, to: 24, title: '경쟁 캐릭터 콜라보 팝업', city: '도쿄, 일본', place: '하라주쿠 (미확정)', book: '미정', goods: '미공개', official: false, kind: '경쟁 팝업' },
+    { from: 9, to: 9, title: '아티스트 컴백 (예시)', city: '온라인', place: '음원 공개', book: '해당 없음', goods: '앨범', official: true, kind: '아티스트 활동' },
+    { from: 26, to: 31, title: '아티스트 투어 (예시)', city: '타이베이, 대만', place: '공연장 (예시)', book: '예매 진행 중', goods: '투어 굿즈', official: true, kind: '아티스트 활동' }
+  ];
+
+  /* ---------- 팔로우업 데이터 ---------- */
+  var STAGES = ['기획', '계약', '제작', '출시', '운영', '정산'];
+  var PROJ = {
+    a: { name: '지수 × 헬로키티', now: 4, notes: ['콘셉트와 상품 구성 확정', '5개국 에이전시 계약 완료', '상품 12종 제작, 검수 완료', '12월 5일 도쿄부터 순차 오픈', '5개국 팝업 운영 중, 반응 수집 중', '운영 종료 후 국가별 매출 정산 예정'],
+      countries: [['일본', 'X, 인스타그램', 412, 78, 0], ['태국', '페이스북', 268, 64, 1], ['미국', '레딧', 143, 70, 0], ['대만', '인스타그램', 197, 81, 0], ['한국', 'X, 유튜브', 320, 75, 1]],
+      posts: [
+        { id: 'a1', c: '태국', ch: '인스타그램', who: '태국 에이전시 계정', when: '오늘 09:12', text: '승인 목록에 없는 한정 상품 이미지가 올라왔습니다.', flag: 'unapproved', why: '등록된 승인 콘텐츠 24건과 대조했고 일치하는 이미지가 없습니다.' },
+        { id: 'a2', c: '미국', ch: '레딧', who: '팬 게시판', when: '오늘 07:40', text: '3시간을 기다렸는데 키링이 이미 품절이었다는 글에 댓글이 빠르게 늘고 있습니다.', flag: 'negative', why: '댓글 86개 중 부정 71%, 2시간 사이 댓글 수 3배', orig: 'Waited 3 hours in line and the keychain was already sold out.' },
+        { id: 'a3', c: '한국', ch: 'X', who: '국내 판매처 계정', when: '어제 21:05', text: '승인 전 단계의 할인 문구가 포함된 홍보 글입니다.', flag: 'unapproved', why: '승인된 문구 목록에 없는 표현 “선착순 20% 할인”이 들어 있습니다.' },
+        { id: 'a4', c: '일본', ch: 'X', who: '팬 계정', when: '어제 18:30', text: '특전 카드 디자인이 너무 귀엽다는 호평이 이어지고 있습니다.', flag: 'ok', orig: '特典カードのデザインが可愛すぎる' },
+        { id: 'a5', c: '대만', ch: '인스타그램', who: '대만 에이전시 계정', when: '어제 15:10', text: '승인된 오픈 공지 게시물, 좋아요 반응이 평균보다 높습니다.', flag: 'ok' }
+      ],
+      sales: [['일본', 5200, 104000000], ['태국', 2900, 49300000], ['미국', 1400, 37800000], ['대만', 2100, 39900000], ['한국', 3600, 61200000]] },
+    b: { name: '세븐틴 × 스머프', now: 2, notes: ['콘셉트와 상품 구성 확정', '3개국 에이전시 계약 완료', '상품 8종 제작 중, 샘플 검수 단계', '1월 출시 예정', '출시 후 시작', '운영 종료 후 진행'],
+      countries: [['한국', 'X, 유튜브', 96, 72, 0], ['일본', 'X', 61, 69, 0], ['태국', '페이스북', 44, 77, 0]],
+      posts: [
+        { id: 'b1', c: '한국', ch: 'X', who: '팬 계정', when: '오늘 08:02', text: '출시 일정에 대한 추측 글이 퍼지고 있습니다. 공식 발표 전입니다.', flag: 'negative' },
+        { id: 'b2', c: '일본', ch: 'X', who: '팬 계정', when: '어제 20:44', text: '티저 이미지에 대한 기대 반응이 많습니다.', flag: 'ok' }
+      ],
+      sales: [] }
+  };
+
+  /* ---------- 공통 그리기 ---------- */
+  function product() { return PRODUCTS.filter(function (p) { return p.id === S.product; })[0]; }
+
+  function renderShell() {
+    $('products').innerHTML = PRODUCTS.map(function (p) {
+      return '<button class="product" role="tab" aria-selected="' + (p.id === S.product) + '" data-act="product" data-id="' + p.id + '">' +
+        '<span class="step">' + p.step + '</span><span class="pn">' + p.name + '</span><span class="pd">' + p.desc + '</span></button>';
+    }).join('');
+    var p = product();
+    $('purpose').textContent = p.purpose;
+    $('appbar').innerHTML = '<span class="brand">' + p.brand + '</span>' + p.tabs.map(function (t) {
+      return '<button class="tab" role="tab" aria-selected="' + (S.tab[p.id] === t[0]) + '" data-act="tab" data-id="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '<span class="stamp">오늘 08:00 갱신</span>';
+  }
+
+  function render() {
+    renderShell();
+    var t = S.tab[S.product], html = '';
+    if (S.product === 'dashboard') html = t === 'market' ? vMarket() : t === 'artist' ? vArtist() : t === 'compare' ? vCompare() : t === 'calendar' ? vCalendar() : t === 'keywords' ? vKeywords() : vAlerts();
+    else if (S.product === 'followup') html = vFollow(PROJ[t]);
+    else if (S.product === 'report') html = vReport();
+    else html = t === 'supply' ? vSupply() : t === 'sim' ? vSim() : vOrder();
+    $('view').innerHTML = html;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 4200);
+  }
+
+  /* ---------- 대시보드 화면 ---------- */
+  function vMarket() {
+    var m = MARKET[S.period], total = m.ch.reduce(function (a, b) { return a + b; }, 0), max = Math.max.apply(null, m.ch);
+    var tmax = Math.max.apply(null, m.trend), tmin = Math.min.apply(null, m.trend), n = m.trend.length;
+    var pts = m.trend.map(function (v, i) { return (i / (n - 1) * 580 + 10).toFixed(1) + ',' + (95 - (v - tmin) / (tmax - tmin) * 80).toFixed(1); });
+    var last = pts[n - 1].split(',');
+    return briefing() + '<div class="head"><h3>전체 시장 동향</h3><div class="seg" role="group" aria-label="기간">' +
+      [7, 30].map(function (d) { return '<button aria-pressed="' + (S.period === d) + '" data-act="period" data-id="' + d + '">최근 ' + d + '일</button>'; }).join('') + '</div></div>' +
+      '<div class="row">' +
+      '<div class="tile"><div class="k">언급량</div><div class="v num">' + num(total) + '</div><div class="d">등록 키워드 전체</div></div>' +
+      '<div class="tile"><div class="k">긍정 비율</div><div class="v num">' + m.pos + '%</div><div class="d">긍정·부정으로 분류된 글 기준</div></div>' +
+      '<div class="tile"><div class="k">알림</div><div class="v num">' + m.alerts + '건</div><div class="d">급증·부정 증가·일정 변경</div></div></div>' +
+      '<div class="row"><div class="panel"><h3>채널별 언급량</h3><div style="padding-top:22px"><div class="bars">' +
+      m.ch.map(function (v, i) { return '<div class="bar' + (v === max ? ' hi' : '') + '" style="height:' + (v / max * 100).toFixed(0) + '%"><span class="num">' + num(v) + '</span></div>'; }).join('') +
+      '</div></div><div class="barlabels">' + CH.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div></div>' +
+      '<div class="panel"><h3>일별 언급량 추이</h3><svg class="spark" viewBox="0 0 600 110" preserveAspectRatio="none" role="img" aria-label="일별 언급량 추이, 최근에 상승">' +
+      '<line x1="10" y1="95" x2="590" y2="95" stroke="#E2DCD3"/><line x1="10" y1="55" x2="590" y2="55" stroke="#E2DCD3" stroke-dasharray="3 4"/>' +
+      '<polygon fill="#FBE3EA" points="10,95 ' + pts.join(' ') + ' 590,95"/><polyline fill="none" stroke="#C2255C" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="#C2255C"/></svg>' +
+      '<p class="hint num">최저 ' + num(tmin) + ' · 최고 ' + num(tmax) + ' · 마지막 날 ' + num(m.trend[n - 1]) + '</p></div></div>' +
+      '<div class="panel"><h3>오늘 아침 이슈</h3><p class="hint">이슈를 누르면 요약과 근거 글이 열립니다.</p><div class="list">' +
+      ISSUES.map(function (it, i) {
+        var open = S.openIssue === i;
+        return '<div class="issue"><button aria-expanded="' + open + '" data-act="issue" data-id="' + i + '"><span class="pill ' + it.cls + '">' + it.tag + '</span><span class="t">' + it.title + '</span><span class="chev">' + (open ? '접기' : '열기') + '</span></button>' +
+          (open ? '<div class="detail"><p>' + it.body + '</p>' + it.quotes.map(function (q) { return '<div class="quote">' + q + '</div>'; }).join('') +
+            '<div><button class="btn small" data-act="toreport" data-id="' + i + '">이 이슈로 보고서 만들기</button></div></div>' : '') + '</div>';
+      }).join('') + '</div></div>';
+  }
+
+  function briefing() {
+    return '<div class="brief"><h3>12월 14일 아침 브리핑</h3><ul>' +
+      '<li>어제 언급량은 2,240건으로 최근 7일 중 가장 많았습니다.</li>' +
+      '<li>지수 × 헬로키티 예약 불만이 늘어 부정 반응 알림이 1건 떴습니다.</li>' +
+      '<li>도쿄에서 경쟁 콜라보 팝업이 발표됐고, 기간이 일주일 겹칩니다.</li></ul>' +
+      '<div class="btnrow"><button class="btn small" data-act="export" data-id="엑셀">엑셀로 저장</button><button class="btn small" data-act="export" data-id="PDF">PDF로 저장</button></div></div>';
+  }
+  function splitPanel() {
+    return '<div class="panel"><h3>게시물 하나를 이렇게 읽습니다</h3><p class="hint">외국어 글은 번역한 뒤, 한 문장 안의 긍정과 부정을 화제별로 나눕니다.</p>' +
+      '<div class="quote">원문 (일본어, X): 特典カードは最高だけど、予約が全然取れない…</div>' +
+      '<div class="quote">번역: 특전 카드는 최고인데 예약이 전혀 안 잡힌다…</div>' +
+      '<div class="chips"><span class="pill pos">특전 · 긍정</span><span class="pill neg">예약 · 부정</span><span class="pill info">개선 요청으로 분류</span></div></div>';
+  }
+  var CMP_CH = [['X', 210, 640], ['인스타그램', 180, 520], ['유튜브', 110, 330], ['레딧', 70, 240], ['뉴스', 50, 140]];
+  var CMP_PJ = [['지수 × 헬로키티', '운영', 38200, 71, 64], ['세븐틴 × 스머프', '제작 (티저 공개)', 18400, 77, 58], ['경쟁 캐릭터 콜라보', '공지', 9700, 69, 41]];
+  function vCompare() {
+    var head = '<div class="head"><h3>비교</h3><div class="seg" role="group" aria-label="비교 방식">' +
+      [['before', '팝업 오픈 전후'], ['projects', '프로젝트 간']].map(function (m) { return '<button aria-pressed="' + (S.cmp === m[0]) + '" data-act="cmp" data-id="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div></div>';
+    if (S.cmp === 'before') {
+      return head + '<p class="hint">지수 × 헬로키티 도쿄 팝업, 오픈 전 7일과 오픈 후 7일을 비교합니다.</p>' +
+        '<div class="row"><div class="tile"><div class="k">일평균 언급량</div><div class="v num">620 → 1,870</div><div class="d">오픈 후 3.0배</div></div>' +
+        '<div class="tile"><div class="k">긍정 비율</div><div class="v num">74% → 71%</div><div class="d">예약·대기 불만으로 3%p 하락</div></div></div>' +
+        '<div class="panel"><h3>채널별 일평균 언급량</h3>' + CMP_CH.map(function (c) {
+          return '<div class="hbar wide"><span>' + c[0] + '</span><div class="stack"><div class="track"><div class="fill before" style="width:' + (c[1] / 640 * 100).toFixed(0) + '%"></div></div><div class="track"><div class="fill neg" style="width:' + (c[2] / 640 * 100).toFixed(0) + '%"></div></div></div><span class="val num">' + c[1] + ' → ' + c[2] + '</span></div>';
+        }).join('') + '<p class="hint">회색은 오픈 전, 분홍은 오픈 후입니다.</p></div>' +
+        '<div class="split"><div class="panel"><h3>오픈 전 연관어</h3><div class="chips"><span class="chip">티저</span><span class="chip">일정</span><span class="chip">예약 오픈</span><span class="chip">라인업</span></div></div>' +
+        '<div class="panel"><h3>오픈 후 연관어</h3><div class="chips"><span class="chip">특전 카드</span><span class="chip">대기 줄</span><span class="chip">품절</span><span class="chip">재입고</span></div></div></div>';
+    }
+    return head + '<p class="hint">최근 30일 기준으로 자사 프로젝트와 경쟁 프로젝트를 나란히 봅니다.</p>' +
+      '<div class="tablebox"><table><tr><th>프로젝트</th><th>단계</th><th class="r">언급량</th><th class="r">긍정 비율</th><th class="r">해외 비중</th></tr>' +
+      CMP_PJ.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="r num">' + num(r[2]) + '</td><td class="r num">' + r[3] + '%</td><td class="r num">' + r[4] + '%</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="panel"><h3>언급량</h3>' + CMP_PJ.map(function (r) { return '<div class="hbar wide" style="grid-template-columns:150px 1fr 70px"><span>' + r[0] + '</span><div class="track"><div class="fill" style="width:' + (r[2] / 38200 * 100).toFixed(0) + '%"></div></div><span class="val num">' + num(r[2]) + '</span></div>'; }).join('') + '</div>';
+  }
+  function vKeywords() {
+    return '<div class="head"><h3>키워드 관리</h3></div><p class="hint">한글·영문·일문 표기와 팬덤 약칭을 한 묶음으로 집계합니다. “지수”처럼 뜻이 여러 개인 말은 제외어로 주가 지수 같은 글을 걸러냅니다.</p>' +
+      '<div class="tablebox"><table><tr><th>묶음</th><th>포함어</th><th>제외어</th><th></th></tr>' +
+      S.kw.map(function (k, i) { return '<tr><td><b>' + esc(k.name) + '</b></td><td>' + esc(k.inc) + '</td><td>' + (k.exc ? esc(k.exc) : '<span class="hint">없음</span>') + '</td><td><button class="btn small" data-act="delkw" data-id="' + i + '" aria-label="' + esc(k.name) + ' 삭제">삭제</button></td></tr>'; }).join('') + '</table></div>' +
+      '<div class="panel"><h3>묶음 추가</h3><div class="row"><div class="field"><label for="kwname">묶음 이름</label><input id="kwname" maxlength="30" placeholder="예: 스머프"></div>' +
+      '<div class="field"><label for="kwinc">포함어 (쉼표로 구분)</label><input id="kwinc" maxlength="80" placeholder="예: 스머프, Smurfs, スマーフ"></div>' +
+      '<div class="field"><label for="kwexc">제외어 (선택)</label><input id="kwexc" maxlength="80"></div></div><div><button class="btn primary" data-act="addkw">묶음 추가</button></div></div>';
+  }
+  function vArtist() {
+    var a = ARTISTS[S.artist];
+    return '<div class="head"><h3>아티스트 분석</h3><div class="seg" role="group" aria-label="아티스트">' +
+      ARTISTS.map(function (x, i) { return '<button aria-pressed="' + (S.artist === i) + '" data-act="artist" data-id="' + i + '">' + x.name + '</button>'; }).join('') + '</div></div>' +
+      '<p class="hint">실제 프로그램에서는 이름을 검색합니다. 한글·영문명과 팬덤 약칭을 하나로 묶어 집계합니다.</p>' +
+      '<div class="row"><div class="tile"><div class="k">인기도 지수</div><div class="v num">' + a.score + '</div><div class="d">언급량·반응·확산을 합친 자체 지수, 100점 만점</div></div>' +
+      '<div class="panel"><h3>연관어</h3><div class="chips">' + a.words.map(function (w) { return '<span class="chip">' + w + '</span>'; }).join('') + '</div></div></div>' +
+      '<div class="row"><div class="panel"><h3>국가별 관심도</h3>' +
+      a.geo.map(function (v, i) { return '<div class="hbar"><span>' + GEO[i] + '</span><div class="track"><div class="fill" style="width:' + v + '%"></div></div><span class="val num">' + v + '</span></div>'; }).join('') +
+      '<p class="hint">팝업 장소나 진출 국가를 정할 때 참고합니다.</p></div>' +
+      '<div class="panel"><h3>화제별 팬 반응</h3>' +
+      a.topics.map(function (t) { return '<div class="hbar"><span>' + t[0] + '</span><div class="track"><div class="fill pos" style="width:' + t[1] + '%"></div><div class="fill neg" style="width:' + t[2] + '%"></div></div><span class="val num">' + t[1] + '%</span></div>'; }).join('') +
+      '<p class="hint">초록은 긍정, 분홍은 부정입니다. 오른쪽 숫자는 긍정 비율입니다.</p></div></div>' +
+      splitPanel() + '<div class="panel"><h3>팬들이 원하는 것</h3>' + a.asks.map(function (q) { return '<div class="quote">' + q + '</div>'; }).join('') + '</div>';
+  }
+
+  function vCalendar() {
+    var evs = EVENTS.map(function (e, i) { return { e: e, i: i }; }).filter(function (x) { return !S.officialOnly || x.e.official; });
+    var cells = ['일', '월', '화', '수', '목', '금', '토'].map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+    for (var b = 0; b < 2; b++) cells += '<div class="day blank"></div>';
+    for (var d = 1; d <= 31; d++) {
+      cells += '<div class="day"><span class="dn num">' + d + '</span>' + evs.filter(function (x) { return d >= x.e.from && d <= x.e.to; }).map(function (x) {
+        return '<button class="ev c' + x.i + '" aria-pressed="' + (S.event === x.i) + '" aria-label="' + x.e.title + ' ' + d + '일" data-act="event" data-id="' + x.i + '"></button>';
+      }).join('') + '</div>';
+    }
+    var sel = EVENTS[S.event];
+    if (S.officialOnly && !sel.official) sel = null;
+    return '<div class="head"><h3>2026년 12월</h3><label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="official" data-act="official"' + (S.officialOnly ? ' checked' : '') + '> 공식 발표만 보기</label></div>' +
+      '<div class="two calgrid"><div class="cal">' + cells + '</div>' +
+      '<div class="list"><div class="legend">' + evs.map(function (x) {
+        return '<button aria-pressed="' + (S.event === x.i) + '" data-act="event" data-id="' + x.i + '"><span class="dot ev c' + x.i + '"></span><span>' + x.e.title + '</span></button>';
+      }).join('') + '</div>' +
+      (sel ? '<div class="panel"><div class="head"><h3>' + sel.title + '</h3><span class="pill ' + (sel.official ? 'pos' : 'warn') + '">' + (sel.official ? '공식 발표' : '비공식 정보') + '</span></div>' +
+        '<dl class="kv" style="margin:0"><dt>구분</dt><dd>' + sel.kind + '</dd><dt>기간</dt><dd class="num">12월 ' + sel.from + (sel.to !== sel.from ? '일 ~ ' + sel.to + '일' : '일') + '</dd><dt>도시</dt><dd>' + sel.city + '</dd><dt>장소</dt><dd>' + sel.place + '</dd><dt>예약</dt><dd>' + sel.book + '</dd><dt>판매 상품</dt><dd>' + sel.goods + '</dd></dl></div>'
+        : '<div class="empty">일정을 누르면 상세가 여기에 나옵니다.</div>') + '</div></div>';
+  }
+
+  function vAlerts() {
+    var items = [['언급량 급증', '직전 7일 평균의 2배를 넘으면 알립니다.', true], ['부정 반응 증가', '부정 비율이 하루에 10%p 넘게 오르면 알립니다.', true], ['팝업 일정 변경·취소', '등록한 일정의 날짜나 장소가 바뀌면 알립니다.', true], ['급상승 신규 아티스트', '등록하지 않은 아티스트의 언급량이 급증하면 알립니다.', false]];
+    return '<div class="head"><h3>알림 설정</h3></div><p class="hint">조건과 기준값은 직접 바꿀 수 있습니다. 알림은 대시보드와 이메일로 받습니다.</p><div class="list">' +
+      items.map(function (it, i) { return '<label class="switch" for="al' + i + '"><span><b>' + it[0] + '</b><br><span class="hint">' + it[1] + '</span></span><input type="checkbox" id="al' + i + '"' + (it[2] ? ' checked' : '') + '></label>'; }).join('') +
+      '</div><div class="panel"><h3>채널별 갱신 주기</h3><div class="tablebox"><table><tr><th>채널</th><th>갱신 주기</th><th>비고</th></tr>' +
+      '<tr><td>뉴스, 블로그</td><td>1시간</td><td>공개 검색 기반</td></tr><tr><td>X, 레딧, 유튜브</td><td>3시간</td><td>공식 제공 범위 안에서 수집</td></tr><tr><td>인스타그램, 페이스북</td><td>하루 1회</td><td>등록한 공개 계정 중심</td></tr></table></div>' +
+      '<p class="hint">주기는 예시입니다. 착수 전에 채널별로 확정합니다.</p></div>';
+  }
+
+  /* ---------- 팔로우업 화면 ---------- */
+  function vFollow(p) {
+    var stage = S.stage == null ? p.now : S.stage;
+    var flagged = p.posts.filter(function (x) { var st = S.postState[x.id]; return x.flag !== 'ok' && !st; }).length;
+    var feed = p.posts.filter(function (x) { return (S.feedFilter === 'all' || x.flag === S.feedFilter) && (!S.country || x.c === S.country); });
+    var tq = 0, ts = 0; p.sales.forEach(function (s) { tq += s[1]; ts += s[2]; });
+    return '<div class="panel"><div class="head"><h3>' + p.name + ' 진행 상황</h3><span class="pill info">현재 ' + STAGES[p.now] + ' 단계</span></div><div class="steps">' +
+      STAGES.map(function (s, i) { return '<button class="stepbtn ' + (i < p.now ? 'done' : i === p.now ? 'now' : '') + '" aria-pressed="' + (stage === i) + '" data-act="stage" data-id="' + i + '"><span class="sn">' + s + '</span><span class="ss">' + (i < p.now ? '완료' : i === p.now ? '진행 중' : '예정') + '</span></button>'; }).join('') +
+      '</div><div class="quote"><b>' + STAGES[stage] + '</b> · ' + p.notes[stage] + '</div></div>' +
+      '<div class="row"><div class="tile"><div class="k">진행 국가</div><div class="v num">' + p.countries.length + '개국</div></div>' +
+      '<div class="tile"><div class="k">수집한 게시물</div><div class="v num">' + num(p.countries.reduce(function (a, c) { return a + c[2]; }, 0)) + '건</div></div>' +
+      '<div class="tile"><div class="k">확인 필요</div><div class="v num">' + flagged + '건</div><div class="d">미승인 의심과 부정 반응</div></div></div>' +
+      '<div class="panel"><h3>국가별 현지 반응</h3><p class="hint">나라를 누르면 아래 게시물이 그 나라 것만 남습니다.</p><div class="tablebox"><table><tr><th>국가</th><th>주요 채널</th><th class="r">게시물</th><th class="r">긍정 비율</th><th>상태</th></tr>' +
+      p.countries.map(function (c) { return '<tr class="click' + (S.country === c[0] ? ' sel' : '') + '" data-act="country" data-id="' + c[0] + '" tabindex="0"><td>' + c[0] + '</td><td>' + c[1] + '</td><td class="r num">' + num(c[2]) + '</td><td class="r num">' + c[3] + '%</td><td>' + (c[4] ? '<span class="pill neg">확인 필요</span>' : '<span class="pill pos">이상 없음</span>') + '</td></tr>'; }).join('') +
+      '</table></div></div>' +
+      '<div class="panel"><div class="head"><h3>게시물' + (S.country ? ' · ' + S.country : '') + '</h3><div class="seg" role="group" aria-label="게시물 필터">' +
+      [['all', '전체'], ['unapproved', '미승인 의심'], ['negative', '부정 반응']].map(function (f) { return '<button aria-pressed="' + (S.feedFilter === f[0]) + '" data-act="feed" data-id="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
+      (feed.length ? '<div class="list">' + feed.map(function (x) {
+        var st = S.postState[x.id];
+        var pill = st ? '<span class="pill info">' + st + '</span>' : x.flag === 'unapproved' ? '<span class="pill neg">미승인 의심</span>' : x.flag === 'negative' ? '<span class="pill warn">부정 반응</span>' : '<span class="pill pos">정상</span>';
+        return '<div class="post"><div class="meta">' + pill + '<span>' + x.c + ' · ' + x.ch + ' · ' + x.who + ' · ' + x.when + '</span></div><p>' + x.text + '</p>' + (x.why ? '<p class="hint">판단 근거: ' + x.why + '</p>' : '') +
+          (x.orig ? (S.showOrig[x.id] ? '<div class="quote">원문: ' + x.orig + '</div>' : '') + '<div><button class="btn small" data-act="orig" data-id="' + x.id + '">' + (S.showOrig[x.id] ? '원문 접기' : '원문 보기') + '</button></div>' : '') +
+          (x.flag !== 'ok' && !st ? '<div class="acts">' + (x.flag === 'unapproved' ? '<button class="btn small" data-act="mark" data-id="' + x.id + '" data-v="승인 처리함">승인된 콘텐츠로 표시</button>' : '') +
+            '<button class="btn small" data-act="mark" data-id="' + x.id + '" data-v="담당자 확인 중">담당자 확인 중으로 표시</button></div>' : '') + '</div>';
+      }).join('') + '</div>' : '<div class="empty">조건에 맞는 게시물이 없습니다. 필터를 전체로 바꾸거나 국가 선택을 풀어 보세요.</div>') + '</div>' +
+      '<div class="panel"><h3>매출 정리</h3>' + (p.sales.length ? '<div class="tablebox"><table><tr><th>국가</th><th class="r">판매량</th><th class="r">매출</th></tr>' +
+        p.sales.map(function (s) { return '<tr><td>' + s[0] + '</td><td class="r num">' + num(s[1]) + '개</td><td class="r num">' + won(s[2]) + '</td></tr>'; }).join('') +
+        '<tr class="total"><td>합계</td><td class="r num">' + num(tq) + '개</td><td class="r num">' + won(ts) + '</td></tr></table></div><p class="hint">매출은 전달받은 정산 자료를 올리면 정리됩니다.</p>'
+        : '<div class="empty">출시 전이라 매출 자료가 아직 없습니다.</div>') + '</div>';
+  }
+
+  /* ---------- 보고서 제작기 화면 ---------- */
+  var OUTLINES = {
+    '아티스트 분석': [['요약', ['{k}의 {p} 핵심 지표 세 가지', '가장 반응이 큰 국가와 채널', '다음 분기 제안 한 줄']], ['언급량 추이', ['{p} 일별 언급량과 급증 시점', '채널별 비중']], ['팬 반응 분석', ['화제별 긍정·부정', '팬들이 원하는 상품과 개선 요청']], ['국가별 관심도', ['관심도 상위 국가', '진출 후보 지역']], ['제안과 다음 단계', ['추천 프로젝트 방향', '필요한 준비와 일정']]],
+    '팝업 성과 보고': [['요약', ['{k} {p} 성과 한눈에 보기', '방문·판매·반응 핵심 수치']], ['현지 반응', ['국가별 긍정·부정 비율', '대표 게시물']], ['판매 성과', ['국가별 판매량과 매출', '품절·재입고 상품']], ['개선점', ['예약과 대기에 대한 의견', '다음 팝업 반영 사항']]],
+    '제안서': [['제안 배경', ['{k} 관련 시장 동향', '팬 수요의 근거']], ['콘셉트', ['콜라보 방향과 상품 구성', '차별점']], ['기대 효과', ['예상 반응과 판매 시나리오', '{p} 데이터 기준 근거']], ['일정과 조건', ['진행 일정', '공급 조건과 역할 분담']]]
+  };
+  function buildSlides() {
+    var r = S.rep, k = r.keyword.trim() || '키워드';
+    var KIND = { '언급량 추이': 'trend', '팬 반응 분석': 'topics', '국가별 관심도': 'geo', '현지 반응': 'local', '판매 성과': 'sales' };
+    r.slides = OUTLINES[r.type].map(function (o) { return { title: o[0], kind: KIND[o[0]] || null, bullets: o[1].map(function (b) { return b.replace('{k}', k).replace('{p}', r.period); }) }; });
+    r.sel = 0;
+  }
+  function miniChart(kind) {
+    if (kind === 'trend') { var t = MARKET[30].trend, mx = Math.max.apply(null, t); return '<div class="minibars" role="img" aria-label="일별 언급량 막대 그래프">' + t.filter(function (v, i) { return i % 2 === 1; }).map(function (v) { return '<i style="height:' + (v / mx * 100).toFixed(0) + '%"></i>'; }).join('') + '</div>'; }
+    var rows = kind === 'topics' ? ARTISTS[0].topics.map(function (x) { return [x[0], x[1], 100, '긍정 ' + x[1] + '%']; })
+      : kind === 'geo' ? GEO.map(function (g, i) { return [g, ARTISTS[0].geo[i], 100, String(ARTISTS[0].geo[i])]; })
+      : kind === 'local' ? PROJ.a.countries.map(function (c) { return [c[0], c[3], 100, '긍정 ' + c[3] + '%']; })
+      : PROJ.a.sales.map(function (x) { return [x[0], x[1], 5200, num(x[1]) + '개']; });
+    return '<div class="mini">' + rows.map(function (r) { return '<div class="mr"><span>' + r[0] + '</span><div class="mt"><div class="mf" style="width:' + (r[1] / r[2] * 100).toFixed(0) + '%"></div></div><span class="num">' + r[3] + '</span></div>'; }).join('') + '</div>';
+  }
+  function vReport() {
+    var r = S.rep, opt = function (list, v) { return list.map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>'; }).join(''); };
+    var right;
+    if (!r.slides) right = '<div class="empty">왼쪽에서 조건을 고르고 초안 만들기를 누르면 슬라이드가 여기에 나옵니다.</div>';
+    else {
+      var s = r.slides[r.sel];
+      right = '<div class="head"><h3>미리보기 · ' + r.slides.length + '장</h3><button class="btn small" data-act="download">' + r.format + '로 내려받기</button></div>' +
+        '<div class="stage"><span class="ey">' + (r.sel + 1) + ' / ' + r.slides.length + ' · ' + esc(r.type) + '</span><h4 contenteditable="true" data-edit="title">' + esc(s.title) + '</h4><ul>' +
+        s.bullets.map(function (b, i) { return '<li contenteditable="true" data-edit="b' + i + '">' + esc(b) + '</li>'; }).join('') + '</ul>' + (s.kind ? miniChart(s.kind) : '') + '</div>' +
+        '<p class="hint">큰 화면의 제목과 내용을 눌러 바로 고칠 수 있습니다. 아래에서 다른 장을 고르세요.</p><div class="slides">' +
+        r.slides.map(function (x, i) { return '<button class="thumb" aria-pressed="' + (r.sel === i) + '" data-act="slide" data-id="' + i + '"><span class="hint">' + (i + 1) + '</span><b>' + esc(x.title) + '</b></button>'; }).join('') + '</div>';
+    }
+    return '<div class="two"><div class="panel"><h3>보고서 설정</h3><div class="form">' +
+      '<div class="field"><label for="rtype">종류</label><select id="rtype" data-rep="type">' + opt(['아티스트 분석', '팝업 성과 보고', '제안서'], r.type) + '</select></div>' +
+      '<div class="field"><label for="rkw">키워드</label><input id="rkw" data-rep="keyword" value="' + esc(r.keyword) + '" maxlength="40"></div>' +
+      '<div class="field"><label for="rper">기간</label><select id="rper" data-rep="period">' + opt(['최근 7일', '최근 30일', '최근 90일'], r.period) + '</select></div>' +
+      '<div class="field"><label for="rfmt">출력 형식</label><select id="rfmt" data-rep="format">' + opt(['PPT', 'PDF', '엑셀'], r.format) + '</select></div>' +
+      '<button class="btn primary" data-act="generate">초안 만들기</button></div>' +
+      '<p class="hint">실제 프로그램에서는 대시보드가 모은 데이터로 수치와 그래프가 채워집니다.</p></div><div class="panel">' + right + '</div></div>';
+  }
+
+  /* ---------- 계산기 화면 ---------- */
+  function calc(r) { var supply = r.price * r.rate / 100, profit = supply - r.cost; return { supply: supply, profit: profit, margin: supply ? profit / supply * 100 : 0 }; }
+  function totals() {
+    var k = S.scale / 100, rev = 0, cost = 0, list = 0, units = 0, unitProfit = 0;
+    S.rows.forEach(function (r) { var c = calc(r), q = r.qty * k; rev += c.supply * q; cost += r.cost * q; list += r.price * q; units += q; unitProfit += c.profit * r.qty; });
+    var profit = rev - cost - S.fixed, margin = rev ? profit / rev * 100 : 0;
+    var baseUnits = S.rows.reduce(function (a, r) { return a + r.qty; }, 0);
+    var breakeven = unitProfit > 0 ? S.fixed / unitProfit * baseUnits : null;
+    var needRate = list ? (cost + S.fixed) / ((1 - S.target / 100) * list) * 100 : null;
+    return { rev: rev, cost: cost, profit: profit, margin: margin, units: units, breakeven: breakeven, needRate: needRate };
+  }
+  function vSupply() {
+    return '<div class="head"><h3>상품별 해외 공급가</h3><button class="btn small" data-act="addrow">상품 추가</button></div>' +
+      '<p class="hint">흰 칸의 숫자를 바꿔 보세요. 공급가와 이익이 바로 다시 계산됩니다.</p>' +
+      '<div class="tablebox"><table><tr><th>상품</th><th class="r">해외 소비자가</th><th class="r">공급률(%)</th><th class="r">원가</th><th class="r">해외 공급가</th><th class="r">개당 이익</th><th class="r">이익률</th><th></th></tr>' +
+      S.rows.map(function (r, i) {
+        var c = calc(r);
+        return '<tr><td><input class="txt" id="n' + i + '" aria-label="상품명" data-row="' + i + '" data-f="name" value="' + esc(r.name) + '"></td>' +
+          '<td><input id="p' + i + '" aria-label="해외 소비자가" inputmode="numeric" data-row="' + i + '" data-f="price" value="' + r.price + '"></td>' +
+          '<td><input id="r' + i + '" aria-label="공급률" inputmode="numeric" data-row="' + i + '" data-f="rate" value="' + r.rate + '"></td>' +
+          '<td><input id="c' + i + '" aria-label="원가" inputmode="numeric" data-row="' + i + '" data-f="cost" value="' + r.cost + '"></td>' +
+          '<td class="r num"><b data-out="supply' + i + '">' + won(c.supply) + '</b></td><td class="r num" data-out="profit' + i + '">' + won(c.profit) + '</td>' +
+          '<td class="r num" data-out="margin' + i + '">' + c.margin.toFixed(1) + '%</td>' +
+          '<td><button class="btn small" data-act="delrow" data-id="' + i + '" aria-label="' + esc(r.name) + ' 삭제">삭제</button></td></tr>';
+      }).join('') + '</table></div>' +
+      '<div class="quote">계산식: 해외 공급가 = 해외 소비자가 × 공급률, 개당 이익 = 해외 공급가 − 원가. 실제 프로그램은 지금 쓰시는 시트의 식에 맞춥니다.</div>';
+  }
+  function vSim() {
+    var t = totals(), ok = t.margin >= S.target;
+    return '<div class="two"><div class="panel"><h3>조건</h3>' +
+      '<div class="range"><label for="target">목표 이익률</label><b class="num" data-out="targetv">' + S.target + '%</b><input type="range" id="target" min="0" max="30" step="1" value="' + S.target + '" data-sim="target"></div>' +
+      '<div class="range"><label for="scale">예상 판매량 (오더 수량 대비)</label><b class="num" data-out="scalev">' + S.scale + '%</b><input type="range" id="scale" min="20" max="200" step="5" value="' + S.scale + '" data-sim="scale"></div>' +
+      '<div class="field"><label for="fixed">고정비 (운영·물류 등, 원)</label><input id="fixed" inputmode="numeric" value="' + S.fixed + '" data-sim="fixed"></div>' +
+      '<p class="hint">슬라이더를 움직이면 오른쪽 결과가 바로 바뀝니다.</p></div>' +
+      '<div class="list" id="simout">' + simOut(t, ok) + '</div></div>';
+  }
+  function simOut(t, ok) {
+    return '<div class="result ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '목표 달성' : '목표 미달') + '</b><br>예상 이익률 ' + t.margin.toFixed(1) + '%, 목표는 ' + S.target + '%입니다.</div>' +
+      '<div class="row"><div class="tile"><div class="k">예상 매출</div><div class="v num">' + won(t.rev) + '</div></div><div class="tile"><div class="k">예상 손익</div><div class="v num">' + won(t.profit) + '</div></div></div>' +
+      '<div class="row"><div class="tile"><div class="k">손익분기 판매량</div><div class="v num">' + (t.breakeven == null ? '계산 불가' : num(Math.ceil(t.breakeven)) + '개') + '</div><div class="d">' + (t.breakeven == null ? '개당 이익이 0 이하입니다. 공급률이나 원가를 확인하세요.' : '현재 예상 판매량 ' + num(t.units) + '개') + '</div></div>' +
+      '<div class="tile"><div class="k">목표에 필요한 공급률</div><div class="v num">' + (t.needRate == null ? '계산 불가' : t.needRate.toFixed(1) + '%') + '</div><div class="d">모든 상품에 같은 공급률을 적용할 때</div></div></div>';
+  }
+  function orderTsv() {
+    var lines = ['상품\t수량\t공급가\t금액'];
+    S.rows.forEach(function (r) { var c = calc(r); lines.push([r.name, r.qty, Math.round(c.supply), Math.round(c.supply * r.qty)].join('\t')); });
+    return lines.join('\n');
+  }
+  function vOrder() {
+    var sum = 0, q = 0;
+    var rows = S.rows.map(function (r, i) {
+      var c = calc(r); sum += c.supply * r.qty; q += r.qty;
+      return '<tr><td>' + esc(r.name) + '</td><td><input id="q' + i + '" aria-label="' + esc(r.name) + ' 수량" inputmode="numeric" data-row="' + i + '" data-f="qty" value="' + r.qty + '"></td><td class="r num">' + won(c.supply) + '</td><td class="r num" data-out="amt' + i + '">' + won(c.supply * r.qty) + '</td></tr>';
+    }).join('');
+    return '<div class="head"><h3>오더 시트</h3><div class="btnrow"><button class="btn small" data-act="copyorder">표 복사</button><button class="btn small" data-act="downloadorder">엑셀로 내려받기</button></div></div>' +
+      '<div class="field" style="max-width:360px"><label for="buyer">발주처</label><input id="buyer" data-buyer value="' + esc(S.buyer) + '" maxlength="40"></div>' +
+      '<div class="tablebox"><table><tr><th>상품</th><th class="r">수량</th><th class="r">공급가</th><th class="r">금액</th></tr>' + rows +
+      '<tr class="total"><td>합계</td><td class="r num" data-out="oq">' + num(q) + '개</td><td></td><td class="r num" data-out="osum">' + won(sum) + '</td></tr></table></div>' +
+      '<p class="hint">공급가 계산 탭의 숫자를 그대로 가져옵니다. 수량만 바꾸면 됩니다.</p>';
+  }
+  function setOut(key, text) { var el = document.querySelector('[data-out="' + key + '"]'); if (el) el.textContent = text; }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act]'); if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (el.tagName === 'INPUT' && act !== 'official') return;
+    switch (act) {
+      case 'product': S.product = id; S.stage = null; S.country = null; try { location.hash = id; } catch (e) {} break;
+      case 'tab': S.tab[S.product] = id; S.stage = null; S.country = null; S.feedFilter = 'all'; break;
+      case 'go': S.product = el.getAttribute('data-p'); S.tab[S.product] = el.getAttribute('data-t'); S.stage = null; S.country = null; S.feedFilter = S.product === 'followup' ? 'unapproved' : 'all'; if (S.product === 'dashboard' && S.tab.dashboard === 'compare') S.cmp = 'before'; try { location.hash = S.product; } catch (e) {} break;
+      case 'cmp': S.cmp = id; break;
+      case 'orig': S.showOrig[id] = !S.showOrig[id]; break;
+      case 'export': toast('시안에서는 파일이 만들어지지 않습니다. 실제 프로그램에서는 ' + id + ' 파일로 저장됩니다.'); return;
+      case 'delkw': S.kw.splice(Number(id), 1); break;
+      case 'addkw':
+        var kn = $('kwname').value.trim(), ki = $('kwinc').value.trim();
+        if (!kn || !ki) { toast('묶음 이름과 포함어를 적어 주세요.'); return; }
+        S.kw.push({ name: kn, inc: ki, exc: $('kwexc').value.trim() }); toast('묶음을 추가했습니다. 다음 갱신부터 집계에 들어갑니다.'); break;
+      case 'period': S.period = Number(id); break;
+      case 'issue': S.openIssue = S.openIssue === Number(id) ? -1 : Number(id); break;
+      case 'toreport': S.rep.keyword = ISSUES[Number(id)].kw; S.rep.type = '아티스트 분석'; buildSlides(); S.product = 'report'; try { location.hash = 'report'; } catch (e) {} toast('이슈의 키워드로 보고서 초안을 만들었습니다.'); break;
+      case 'artist': S.artist = Number(id); break;
+      case 'event': S.event = Number(id); break;
+      case 'official': S.officialOnly = el.checked; break;
+      case 'stage': S.stage = Number(id); break;
+      case 'country': S.country = S.country === id ? null : id; break;
+      case 'feed': S.feedFilter = id; break;
+      case 'mark': S.postState[id] = el.getAttribute('data-v'); toast('상태를 바꿨습니다. 실제 프로그램에서는 팀원 모두에게 같이 보입니다.'); break;
+      case 'generate': buildSlides(); toast('초안을 만들었습니다. 내용을 눌러 고쳐 보세요.'); break;
+      case 'slide': S.rep.sel = Number(id); break;
+      case 'download': toast('시안에서는 파일이 만들어지지 않습니다. 실제 프로그램에서는 ' + S.rep.format + ' 파일로 내려받습니다.'); return;
+      case 'addrow': S.rows.push({ name: '새 상품', price: 20000, rate: 50, cost: 7000, qty: 100 }); break;
+      case 'delrow': if (S.rows.length > 1) S.rows.splice(Number(id), 1); else { toast('상품은 하나 이상 있어야 합니다.'); return; } break;
+      case 'downloadorder': toast('시안에서는 파일이 만들어지지 않습니다. 실제 프로그램에서는 엑셀 오더 시트로 내려받습니다.'); return;
+      case 'copyorder':
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orderTsv()).then(function () { toast('표를 복사했습니다. 엑셀에 붙여 넣을 수 있습니다.'); }, function () { toast('이 화면에서는 복사가 막혀 있습니다.'); });
+        else toast('이 화면에서는 복사가 막혀 있습니다.');
+        return;
+      default: return;
+    }
+    render();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('tr[data-act]')) { ev.preventDefault(); ev.target.click(); }
+  });
+  document.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (el.hasAttribute('data-rep')) { S.rep[el.getAttribute('data-rep')] = el.value; return; }
+    if (el.hasAttribute('data-buyer')) { S.buyer = el.value; return; }
+    if (el.hasAttribute('data-edit') && S.rep.slides) {
+      var s = S.rep.slides[S.rep.sel], k = el.getAttribute('data-edit');
+      if (k === 'title') { s.title = el.textContent; var tb = document.querySelector('.thumb[aria-pressed="true"] b'); if (tb) tb.textContent = s.title; }
+      else s.bullets[Number(k.slice(1))] = el.textContent;
+      return;
+    }
+    if (el.hasAttribute('data-sim')) {
+      var f = el.getAttribute('data-sim'), v = Number(String(el.value).replace(/[^0-9.]/g, '')) || 0;
+      S[f] = v; setOut('targetv', S.target + '%'); setOut('scalev', S.scale + '%');
+      var t = totals(); $('simout').innerHTML = simOut(t, t.margin >= S.target); return;
+    }
+    if (el.hasAttribute('data-row')) {
+      var i = Number(el.getAttribute('data-row')), fld = el.getAttribute('data-f'), r = S.rows[i];
+      if (fld === 'name') { r.name = el.value; return; }
+      r[fld] = Number(String(el.value).replace(/[^0-9.]/g, '')) || 0;
+      var c = calc(r);
+      setOut('supply' + i, won(c.supply)); setOut('profit' + i, won(c.profit)); setOut('margin' + i, c.margin.toFixed(1) + '%'); setOut('amt' + i, won(c.supply * r.qty));
+      var sum = 0, q = 0; S.rows.forEach(function (x) { sum += calc(x).supply * x.qty; q += x.qty; });
+      setOut('oq', num(q) + '개'); setOut('osum', won(sum));
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    if (ev.target.hasAttribute && ev.target.hasAttribute('data-rep') && ev.target.tagName === 'SELECT' && ev.target.getAttribute('data-rep') === 'format') render();
+  });
+
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    if (PRODUCTS.some(function (p) { return p.id === h; })) S.product = h;
+  }
+  window.addEventListener('hashchange', function () { fromHash(); render(); });
+  fromHash(); render();
+})();
+</script>
+</body>
+</html>
